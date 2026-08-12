@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+:root {
+  --background: #07080c;
+  --foreground: #f4f4f5;
+  --muted: #9aa3b2;
+  --card: #f4f0e8;
+  --card-ink: #12151c;
+  --reject: #f43f5e;
+  --investigate: #f5b301;
+  --trust: #34d399;
+  --accent: #7dd3fc;
+  --border: rgba(255, 255, 255, 0.12);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-display);
+  --font-mono: var(--font-mono);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(1200px 600px at 10% -10%, rgba(125, 211, 252, 0.08), transparent 55%),
+    radial-gradient(900px 500px at 90% 0%, rgba(52, 211, 153, 0.07), transparent 50%),
+    radial-gradient(800px 500px at 70% 100%, rgba(244, 63, 94, 0.06), transparent 45%),
+    var(--background);
+  color: var(--foreground);
+  font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+}
+
+.card-surface {
+  border-radius: 28px;
+  background: var(--card);
+  color: #111;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.45);
+}
+
+.noise {
+  background-image:
+    radial-gradient(circle at 20% 0%, rgba(255, 255, 255, 0.55), transparent 35%),
+    radial-gradient(circle at 90% 20%, rgba(52, 211, 153, 0.12), transparent 30%);
+}
+
+.focus-ring:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 560ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.animate-fade-up-delay {
+  animation: fade-up 700ms cubic-bezier(0.2, 0.8, 0.2, 1) 120ms both;
+}
+
+::selection {
+  background: rgba(52, 211, 153, 0.35);
+}
