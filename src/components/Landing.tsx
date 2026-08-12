@@ -1,18 +1,30 @@
 "use client";
 
+import { ProjectBrief } from "@/components/ProjectBrief";
+import { useState } from "react";
+
 interface LandingProps {
   onEnter: () => void;
   onDemo: () => void;
 }
 
 export function Landing({ onEnter, onDemo }: LandingProps) {
+  const [briefOpen, setBriefOpen] = useState(false);
+
   return (
     <section className="relative flex min-h-[100dvh] flex-col overflow-hidden px-6 py-8 md:px-12 lg:px-16">
-      <header className="relative z-10 animate-fade-up">
+      <header className="relative z-10 flex items-center justify-between gap-4 animate-fade-up">
         <div className="wordmark text-sm tracking-[0.08em]">
           <span>SECOND</span>
           <span>ROOM</span>
         </div>
+        <button
+          type="button"
+          onClick={() => setBriefOpen(true)}
+          className="focus-ring rounded-sm border border-[var(--border)] bg-white/80 px-4 py-2.5 text-[11px] font-medium tracking-[0.16em] text-[var(--muted)] transition hover:border-[var(--accent)] hover:text-[var(--foreground)]"
+        >
+          PROJECT BRIEF
+        </button>
       </header>
 
       <div className="relative z-10 mx-auto grid w-full max-w-7xl flex-1 items-center gap-12 py-12 lg:grid-cols-[1.05fr_0.95fr]">
@@ -93,6 +105,8 @@ export function Landing({ onEnter, onDemo }: LandingProps) {
           </div>
         </div>
       </div>
+
+      <ProjectBrief open={briefOpen} onClose={() => setBriefOpen(false)} />
     </section>
   );
 }
