@@ -64,7 +64,7 @@ const CLAIMS = [
   },
 ] as const;
 
-const TRANSCRIPT = [
+const TRANSCRIPT: Array<{ speaker: string; text: string; key?: boolean }> = [
   { speaker: "Alexander", text: "I think September could be our target." },
   {
     speaker: "Maria",
@@ -80,9 +80,9 @@ const TRANSCRIPT = [
     speaker: "Alexander",
     text: "Okay. Let's make September the target, but we'll confirm after legal review.",
   },
-] as const;
+];
 
-const AUDIENCES = [
+const AUDIENCES: Array<{ who: string; pain: string; primary?: boolean }> = [
   {
     who: "The stakeholder who wasn't in the room",
     pain: "You inherit the AI's notes as fact, with no channel to push back before work starts.",
@@ -96,7 +96,7 @@ const AUDIENCES = [
     who: "The person who owns the outcome",
     pain: "You need to know which lines of a summary are load-bearing before you act on them.",
   },
-] as const;
+];
 
 const ACTS = [
   {
