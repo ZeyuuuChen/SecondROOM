@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, JetBrains_Mono } from "next/font/google";
+import { Manrope, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
-const display = Space_Grotesk({
+const display = Manrope({
   variable: "--font-display",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "500", "600", "700", "800"],
 });
 
 const mono = JetBrains_Mono({
@@ -15,9 +15,9 @@ const mono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "TRUST / TRAP — How much should you trust AI at work?",
+  title: "SECOND ROOM — The meeting doesn't end when the meeting ends",
   description:
-    "A Tinder-style game about knowing when to trust AI at work. Track: Trust, but check.",
+    "You weren't there. You can still have a say. Review AI meeting claims against evidence, consensus, and people outside the room.",
 };
 
 export default function RootLayout({

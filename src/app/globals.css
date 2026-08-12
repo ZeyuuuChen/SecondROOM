@@ -1,16 +1,23 @@
 @import "tailwindcss";
 
 :root {
-  --background: #07080c;
-  --foreground: #f4f4f5;
-  --muted: #9aa3b2;
-  --card: #f4f0e8;
-  --card-ink: #12151c;
-  --reject: #f43f5e;
-  --investigate: #f5b301;
-  --trust: #34d399;
-  --accent: #7dd3fc;
-  --border: rgba(255, 255, 255, 0.12);
+  --background: #f7f4ef;
+  --surface: #ffffff;
+  --surface-2: #efeae2;
+  --foreground: #17161a;
+  --muted: #6f6b64;
+  --card: #ffffff;
+  --card-ink: #17161a;
+  --agree: #1f9d61;
+  --unclear: #d0892b;
+  --disagree: #d24b55;
+  --ai: #6b6a8a;
+  --evidence: #c9a46a;
+  --accent: #2f6fed;
+  --border: rgba(23, 22, 26, 0.1);
+  --reject: var(--disagree);
+  --investigate: var(--unclear);
+  --trust: var(--agree);
 }
 
 @theme inline {
@@ -32,36 +39,38 @@ body {
 body {
   margin: 0;
   background:
-    radial-gradient(1200px 600px at 10% -10%, rgba(125, 211, 252, 0.08), transparent 55%),
-    radial-gradient(900px 500px at 90% 0%, rgba(52, 211, 153, 0.07), transparent 50%),
-    radial-gradient(800px 500px at 70% 100%, rgba(244, 63, 94, 0.06), transparent 45%),
+    radial-gradient(1000px 520px at 8% -8%, rgba(47, 111, 237, 0.1), transparent 55%),
+    radial-gradient(900px 480px at 92% 0%, rgba(31, 157, 97, 0.09), transparent 50%),
+    radial-gradient(800px 420px at 70% 100%, rgba(210, 75, 85, 0.06), transparent 45%),
     var(--background);
   color: var(--foreground);
   font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font: inherit;
 }
 
 .card-surface {
-  border-radius: 28px;
+  border-radius: 8px;
   background: var(--card);
-  color: #111;
-  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.45);
-}
-
-.noise {
-  background-image:
-    radial-gradient(circle at 20% 0%, rgba(255, 255, 255, 0.55), transparent 35%),
-    radial-gradient(circle at 90% 20%, rgba(52, 211, 153, 0.12), transparent 30%);
+  color: var(--card-ink);
+  box-shadow:
+    0 24px 60px rgba(23, 22, 26, 0.1),
+    0 1px 0 rgba(255, 255, 255, 0.8) inset;
+  border: 1px solid rgba(23, 22, 26, 0.08);
 }
 
 .focus-ring:focus-visible {
-  outline: 2px solid #fff;
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 
 @keyframes fade-up {
   from {
     opacity: 0;
-    transform: translateY(16px);
+    transform: translateY(14px);
   }
   to {
     opacity: 1;
@@ -69,14 +78,90 @@ body {
   }
 }
 
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes threshold-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes bar-grow {
+  from {
+    width: 0;
+  }
+}
+
+@keyframes slide-drawer {
+  from {
+    transform: translateX(24px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
 .animate-fade-up {
-  animation: fade-up 560ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation: fade-up 620ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .animate-fade-up-delay {
-  animation: fade-up 700ms cubic-bezier(0.2, 0.8, 0.2, 1) 120ms both;
+  animation: fade-up 720ms cubic-bezier(0.22, 1, 0.36, 1) 100ms both;
+}
+
+.animate-fade-in {
+  animation: fade-in 500ms ease both;
+}
+
+.bar-fill {
+  animation: bar-grow 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.drawer-in {
+  animation: slide-drawer 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.threshold-line {
+  animation: threshold-pulse 1.4s ease-in-out infinite;
+}
+
+.wordmark {
+  display: flex;
+  flex-direction: column;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  font-weight: 700;
+}
+
+.wordmark span:last-child {
+  padding-left: 0.55em;
+  color: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up,
+  .animate-fade-up-delay,
+  .animate-fade-in,
+  .bar-fill,
+  .drawer-in,
+  .threshold-line {
+    animation: none !important;
+  }
 }
 
 ::selection {
-  background: rgba(52, 211, 153, 0.35);
+  background: rgba(47, 111, 237, 0.22);
 }

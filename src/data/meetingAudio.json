@@ -1,0 +1,227 @@
+{
+  "meetingId": "product-launch-germany",
+  "title": "Product Launch \u2014 Germany",
+  "audioUrl": "/audio/meeting-demo.wav",
+  "durationSec": 70.23,
+  "lines": [
+    {
+      "id": "line-00",
+      "speaker": "Alexander",
+      "text": "Welcome everyone. Let's review Germany launch readiness.",
+      "meetingTime": "00:01:05",
+      "audioStart": 0.0,
+      "audioEnd": 3.64,
+      "claimIds": []
+    },
+    {
+      "id": "line-01",
+      "speaker": "Lisa",
+      "text": "Germany is about 18 percent of European revenue today.",
+      "meetingTime": "00:08:12",
+      "audioStart": 3.99,
+      "audioEnd": 7.38,
+      "claimIds": [
+        "fact-revenue"
+      ]
+    },
+    {
+      "id": "line-02",
+      "speaker": "Tom",
+      "text": "Yes, trailing twelve months, same as the board pack.",
+      "meetingTime": "00:08:40",
+      "audioStart": 7.73,
+      "audioEnd": 13.28,
+      "claimIds": [
+        "fact-revenue"
+      ]
+    },
+    {
+      "id": "line-03",
+      "speaker": "Tom",
+      "text": "We need an extra 120 thousand euros for localized campaigns.",
+      "meetingTime": "00:18:44",
+      "audioStart": 13.63,
+      "audioEnd": 20.3,
+      "claimIds": [
+        "dec-budget"
+      ]
+    },
+    {
+      "id": "line-04",
+      "speaker": "Alexander",
+      "text": "Approved. Take it from the EU growth buffer.",
+      "meetingTime": "00:19:20",
+      "audioStart": 20.65,
+      "audioEnd": 23.38,
+      "claimIds": [
+        "dec-budget"
+      ]
+    },
+    {
+      "id": "line-05",
+      "speaker": "Tom",
+      "text": "Great. I'll update the forecast today.",
+      "meetingTime": "00:20:05",
+      "audioStart": 23.73,
+      "audioEnd": 27.65,
+      "claimIds": [
+        "dec-budget"
+      ]
+    },
+    {
+      "id": "line-06",
+      "speaker": "Alexander",
+      "text": "Who can own the EU migration workstream?",
+      "meetingTime": "00:41:10",
+      "audioStart": 28.0,
+      "audioEnd": 30.63,
+      "claimIds": [
+        "dec-migration"
+      ]
+    },
+    {
+      "id": "line-07",
+      "speaker": "David",
+      "text": "We can help, but we'd need infra capacity from Tom's team.",
+      "meetingTime": "00:41:35",
+      "audioStart": 30.98,
+      "audioEnd": 34.91,
+      "claimIds": [
+        "dec-migration"
+      ]
+    },
+    {
+      "id": "line-08",
+      "speaker": "Lisa",
+      "text": "Product still needs to define the cutover criteria.",
+      "meetingTime": "00:42:20",
+      "audioStart": 35.26,
+      "audioEnd": 38.19,
+      "claimIds": [
+        "dec-migration"
+      ]
+    },
+    {
+      "id": "line-09",
+      "speaker": "David",
+      "text": "So not a clean ownership handoff yet.",
+      "meetingTime": "00:42:50",
+      "audioStart": 38.54,
+      "audioEnd": 41.1,
+      "claimIds": [
+        "dec-migration"
+      ]
+    },
+    {
+      "id": "line-10",
+      "speaker": "Maria",
+      "text": "I can help with the checklist.",
+      "meetingTime": "00:52:08",
+      "audioStart": 41.45,
+      "audioEnd": 43.0,
+      "claimIds": [
+        "act-checklist"
+      ]
+    },
+    {
+      "id": "line-11",
+      "speaker": "Alexander",
+      "text": "Great, can you own it?",
+      "meetingTime": "00:52:30",
+      "audioStart": 43.35,
+      "audioEnd": 44.86,
+      "claimIds": [
+        "act-checklist"
+      ]
+    },
+    {
+      "id": "line-12",
+      "speaker": "Maria",
+      "text": "Yes.",
+      "meetingTime": "00:52:45",
+      "audioStart": 45.21,
+      "audioEnd": 45.69,
+      "claimIds": [
+        "act-checklist"
+      ]
+    },
+    {
+      "id": "line-13",
+      "speaker": "Alexander",
+      "text": "I think September could be our target.",
+      "meetingTime": "01:24:32",
+      "audioStart": 46.04,
+      "audioEnd": 48.18,
+      "claimIds": [
+        "dec-september",
+        "dec-legal"
+      ]
+    },
+    {
+      "id": "line-14",
+      "speaker": "Maria",
+      "text": "I'm not sure we're ready. Only if legal clears it.",
+      "meetingTime": "01:24:55",
+      "audioStart": 48.53,
+      "audioEnd": 51.42,
+      "claimIds": [
+        "dec-september",
+        "dec-legal"
+      ]
+    },
+    {
+      "id": "line-15",
+      "speaker": "David",
+      "text": "Then it's not really a final decision yet.",
+      "meetingTime": "01:25:20",
+      "audioStart": 51.77,
+      "audioEnd": 54.37,
+      "claimIds": [
+        "dec-september"
+      ]
+    },
+    {
+      "id": "line-16",
+      "speaker": "Alexander",
+      "text": "Okay. Let's make September the target, but we'll confirm after legal review.",
+      "meetingTime": "01:25:45",
+      "audioStart": 54.72,
+      "audioEnd": 59.72,
+      "claimIds": [
+        "dec-september",
+        "dec-legal"
+      ]
+    },
+    {
+      "id": "line-17",
+      "speaker": "Maria",
+      "text": "Legal hasn't signed off yet. Sophie isn't even here.",
+      "meetingTime": "01:26:10",
+      "audioStart": 60.07,
+      "audioEnd": 63.25,
+      "claimIds": [
+        "dec-legal"
+      ]
+    },
+    {
+      "id": "line-18",
+      "speaker": "Alexander",
+      "text": "Right, we still need that before we call it locked.",
+      "meetingTime": "01:26:35",
+      "audioStart": 63.6,
+      "audioEnd": 66.52,
+      "claimIds": [
+        "dec-legal"
+      ]
+    },
+    {
+      "id": "line-19",
+      "speaker": "Alexander",
+      "text": "Alright, let's wrap. Thanks everyone.",
+      "meetingTime": "01:27:10",
+      "audioStart": 66.87,
+      "audioEnd": 69.88,
+      "claimIds": []
+    }
+  ]
+}

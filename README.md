@@ -1,40 +1,28 @@
-# TRUST / TRAP
+# SECOND ROOM
 
-**How much should you trust AI at work?**
+**The meeting doesn't end when the meeting ends.**
 
-Tinder-style trust calibration game for Claude Community Impact Lab Munich — Track: **Trust, but check**.
+You weren't there. You can still have a say.
+
+A post-meeting review space: AI claims, original evidence, human judgment, consensus.
 
 ## Run
 
 ```bash
-cd trust-trap
 npm install
 npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000).
 
-No API key required for the full game / Demo Mode.
+No API key required.
 
-Optional Claude challenger (server-side only):
+## Demo
 
-```bash
-cp .env.example .env.local
-# ANTHROPIC_API_KEY=...
-```
+1. **TRY THE DEMO** (or ENTER THE SECOND ROOM → pick Product Launch)
+2. Overview → **ENTER THE SECOND ROOM** (threshold)
+3. **START REVIEW**
+4. Open evidence on the September claim
+5. Disagree / continue through 6 claims → Meeting Truth → final
 
-## Demo Mode
-
-Landing page → **DEMO**
-
-Loads a curated 8-round sequence (high-confidence traps + Sign-off boss). Stable for stage demos — no network / API needed.
-
-## Play flow
-
-Landing → Role → 8 rounds (TRUST / INVESTIGATE / REJECT) → Boss Sign-off → AI Trust Profile
-
-Keyboard: `←` Reject · `↓` Investigate · `→` Trust
-
-## Stack
-
-Next.js · TypeScript · Tailwind CSS · Lucide · local scenario data
+Keyboard: `←` Disagree · `↓` Unclear · `→` Agree · `E` Evidence · `Esc` Close

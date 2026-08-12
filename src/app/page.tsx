@@ -1,5 +1,5 @@
-import { GameApp } from "@/components/GameApp";
+import { SecondRoomApp } from "@/components/SecondRoomApp";
 
 export default function Home() {
-  return <GameApp />;
+  return <SecondRoomApp />;
 }

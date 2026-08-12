@@ -1,12 +1,13 @@
 {
-  "name": "trust-trap",
+  "name": "second-room",
   "version": "0.1.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "generate:audio": "python3 scripts/generate_meeting_audio.py"
   },
   "dependencies": {
     "lucide-react": "^1.31.0",

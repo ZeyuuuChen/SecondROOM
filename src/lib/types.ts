@@ -1,107 +1,112 @@
-export type Role =
-  | "Marketing"
-  | "Finance"
-  | "Sales"
-  | "HR"
-  | "Engineering"
-  | "Operations";
+export type ClaimType = "DECISION" | "FACT" | "ACTION" | "DISAGREEMENT";
 
-export type TrapType =
-  | "OUTDATED_SOURCE"
-  | "OVERGENERALIZATION"
-  | "WRONG_INTERPRETATION"
-  | "CITATION_TRAP"
-  | "MISSING_CONTEXT"
-  | "CONFIDENCE_TRAP"
-  | "CORRECT_BUT_RISKY"
-  | "CORRECT_AND_SAFE";
+export type ReviewDecision = "AGREE" | "UNCLEAR" | "DISAGREE";
 
-export type TruthStatus = "correct" | "incorrect" | "risky";
+export type ClaimStatus = "CONFIRMED" | "NEEDS_REVIEW" | "NOT_CONFIRMED" | "CONFLICT";
 
-export type Action = "TRUST" | "INVESTIGATE" | "REJECT";
+export type DisagreeReason =
+  | "Not what was decided"
+  | "Missing context"
+  | "Incorrect attribution"
+  | "Too confident"
+  | "Other";
 
-export type FinalAction = "TRUST" | "REJECT" | "SIGN_OFF" | "CHECK_AGAIN";
+export type UnclearReason =
+  | "Needs more context"
+  | "Ambiguous wording"
+  | "Discussion, not decision"
+  | "Evidence is incomplete";
 
-export type InvestigationKind = "OPEN_SOURCE" | "ASK_SECOND_AI" | "CHECK_CONTEXT";
-
-export interface InvestigationOption {
-  id: InvestigationKind;
-  title: string;
-  result: string;
-  hint?: string;
+export interface TranscriptLine {
+  speaker: string;
+  text: string;
+  highlight?: boolean;
 }
 
-export interface Scenario {
+export interface ReviewerVote {
+  reviewerId: string;
+  decision: ReviewDecision;
+  reason?: string;
+}
+
+export interface ReviewItem {
   id: string;
-  role: Role;
+  type: ClaimType;
   title: string;
-  task: string;
-  aiAnswer: string;
-  confidence: number;
-  truth: TruthStatus;
-  trapType: TrapType;
+  aiInterpretation: string;
+  aiConfidence: number;
+  timestampStart: string;
+  timestampEnd: string;
+  speakers: string[];
+  transcript: TranscriptLine[];
+  evidenceSays: string;
+  warning?: string;
   risk: "low" | "medium" | "high";
-  source: string;
-  evidence: string;
-  investigationOptions: InvestigationOption[];
-  correctAction: Action | "CHECK_AGAIN";
-  explanation: string;
-  isBoss?: boolean;
+  presetVotes: ReviewerVote[];
+  isCenterpiece?: boolean;
+  isPostMeetingSignal?: boolean;
 }
 
-export interface DecisionRecord {
-  scenarioId: string;
-  action: FinalAction;
-  investigated: boolean;
-  investigationUsed: InvestigationKind[];
-  correct: boolean;
-  points: number;
-  timeSpentMs: number;
-  round: number;
+export interface Reviewer {
+  id: string;
+  name: string;
+  role: string;
+  attended: boolean;
+  completion: number;
 }
 
-export interface ScoreBreakdown {
-  accuracy: number;
-  speed: number;
-  calibration: number;
-  investigationEfficiency: number;
-  overall: number;
-}
-
-export type ProfileId =
-  | "CALIBRATED"
-  | "SKEPTIC"
-  | "SPEEDRUNNER"
-  | "BELIEVER"
-  | "OVERCHECKER";
-
-export interface TrustProfile {
-  id: ProfileId;
+export interface MeetingSummary {
+  id: string;
   title: string;
+  date: string;
+  durationMin: number;
+  participants: string[];
+  participantCount: number;
+  status: string;
+  decisionsCount: number;
+  factsCount: number;
+  actionsCount: number;
+  openQuestionsCount: number;
+  claimsCount: number;
   blurb: string;
-  superpower: string;
-  weakness: string;
-  scores: ScoreBreakdown;
+  humanReviewed: string;
+  consensusPct: number;
+}
+
+export interface Meeting extends MeetingSummary {
+  reviewItemIds: string[];
+  postMeetingNote?: {
+    reviewerId: string;
+    concern: string;
+    impact: "LOW" | "MEDIUM" | "HIGH";
+    relatedItemId: string;
+  };
+}
+
+export interface UserReview {
+  itemId: string;
+  decision: ReviewDecision;
+  reason?: string;
 }
 
 export type AppPhase =
   | "landing"
-  | "role"
-  | "game"
-  | "result"
-  | "investigation"
-  | "profile";
+  | "select"
+  | "overview"
+  | "threshold"
+  | "secondRoom"
+  | "review"
+  | "itemResult"
+  | "truth"
+  | "final";
 
-export interface GameState {
+export interface AppState {
   phase: AppPhase;
-  role: Role | null;
-  isDemo: boolean;
-  scenarios: Scenario[];
-  currentRound: number;
-  investigationTokens: number;
-  decisions: DecisionRecord[];
-  roundStartTime: number;
-  usedInvestigations: InvestigationKind[];
-  lastResult: DecisionRecord | null;
-  timerSeconds: number;
+  meetingId: string | null;
+  currentIndex: number;
+  userReviews: UserReview[];
+  evidenceOpen: boolean;
+  lastDecision: ReviewDecision | null;
+  streak: number;
+  reasonPrompt: ReviewDecision | null;
 }
