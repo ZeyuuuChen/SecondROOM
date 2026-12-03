@@ -1,7 +1,7 @@
 # SECOND ROOM
 
 <!-- hackathon-info -->
-> **Claude Impact Lab Hackathon, Munich** · Aug 2026
+> **Claude Impact Lab Hackathon, Munich** · Aug 2026 · **🏆 Winner**
 >
 > 🔗 Live: https://second-room.vercel.app
 <!-- /hackathon-info -->
