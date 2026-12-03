@@ -1,5 +1,11 @@
 # SECOND ROOM
 
+<!-- hackathon-info -->
+> **Claude Impact Lab Hackathon, Munich** · Aug 2026
+>
+> 🔗 Live: https://second-room.vercel.app
+<!-- /hackathon-info -->
+
 **The meeting doesn't end when the meeting ends.**
 
 You weren't there. You can still have a say.
